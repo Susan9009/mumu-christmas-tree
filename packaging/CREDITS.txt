@@ -1,0 +1,19 @@
+上游项目（其 README 标注 MIT）
+https://github.com/dongkui555/christmas-tree
+https://github.com/moleculemmeng020425/christmas-tree
+
+Node.js 运行时
+https://nodejs.org/
+许可证见 notices/Node.js-LICENSE.txt
+
+MediaPipe Gesture Recognizer
+https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer
+MediaPipe 项目许可证见 notices/MediaPipe-LICENSE.txt
+
+Dikhololo Night (环境贴图), Greg Zaal / Poly Haven
+https://polyhaven.com/a/dikhololo_night
+
+Great Vibes 字体
+许可证见 web/scene/GreatVibes-OFL.txt
+
+其他 JavaScript 依赖的原始通知见 notices/npm 及生产构建中保留的许可证注释。

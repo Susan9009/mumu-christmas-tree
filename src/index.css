@@ -1,0 +1,62 @@
+@font-face { font-family: 'Great Vibes'; src: url('/scene/GreatVibes-Regular.ttf') format('truetype'); font-display: swap; }
+:root { color-scheme: dark; font: 16px/1.5 "Segoe UI","Microsoft YaHei",sans-serif; color: #f3ebd5; background: #000300; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+body, #root, .experience { margin: 0; width: 100%; height: 100dvh; overflow: hidden; }
+.experience { position: relative; }
+.experience h1 { position: absolute; inset: 6% 0 auto; text-align: center; font: normal clamp(48px,7vw,88px)/1.25 'Great Vibes',cursive; color: #ffda60; margin: 0; pointer-events: none; text-shadow: 0 0 12px #ffd70070,0 0 24px #ffd7003b; animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+button { font: inherit; font-size: 14px; color: #ede1bd; cursor: pointer; border: 1px solid #bba26866; background: #07120dee; border-radius: 999px; padding: 9px 18px; transition: background .18s,border-color .18s; }
+button:hover { border-color: #f0d393; background: #25372a; }
+button:focus-visible { outline: 2px solid #f9da8c; outline-offset: 3px; }
+button:disabled { opacity: .55; cursor: wait; }
+button.gold { color: #1d2316; background: #e9cc88; border-color: #f6dfa8; font-weight: 600; }
+button.gold:hover { background: #f7dd9d; }
+.creator-credit { position: absolute; top: 17px; left: 26px; margin: 0; color: #eddaa4; font-size: .8125rem; letter-spacing: .025em; text-shadow: 0 1px 4px #000; pointer-events: none; }
+.camera-controls { position: absolute; top: 47px; left: 26px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.camera-controls small { font-size: 13px; color: #d8cdb2; background: #041008c9; border-radius: 6px; padding: 2px 6px; }
+.camera-controls i { display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: #8d9486; }
+.camera-controls i.on { background: #acd5ac; }
+.controls { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: end; padding: 24px clamp(18px,4vw,64px); background: linear-gradient(transparent,#000905cd); pointer-events: none; }
+.actions,.album-summary { pointer-events: auto; }
+.actions,.album-toolbar,.card-buttons,.confirm { display: flex; align-items: center; gap: 8px; }
+.album-summary { display: grid; color: #f1d497; }
+.album-summary span { font: italic 16px Georgia,serif; }
+.album-summary strong { font: 36px/1.1 Georgia,serif; }
+dialog { color: inherit; }
+dialog::backdrop { background: #000704ba; backdrop-filter: blur(6px); }
+.manager { width: min(740px,94vw); max-height: 82dvh; padding: 0; background: #0d1812f7; border: 1px solid #ab905c80; border-radius: 18px; box-shadow: 0 20px 80px #000b; }
+.manager section { padding: clamp(18px,4vw,30px); }
+.manager header { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.manager header button,.viewer-close { width: 40px; height: 40px; padding: 0; }
+.manager h2 { font: 500 26px/1.45 Georgia, "Microsoft YaHei",serif; margin: 0; color: #f6dea4; }
+.manager p { margin: 4px 0 16px; color: #cabfa4; font-size: 14px; }
+.album-toolbar { padding: 6px 0 18px; }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(145px,100%),1fr)); gap: 12px; }
+.album-grid article { min-width: 0; background: #17231b; border: 1px solid #b29a6445; padding: 8px; border-radius: 10px; }
+.thumb { display: grid; place-items: center; padding: 0; width: 100%; aspect-ratio: 4/3; background: #080f0b; border-radius: 5px; border: 0; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.album-grid strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.album-grid strong { font-size: 14px; margin: 8px 2px; }
+.card-buttons { justify-content: space-between; }
+.card-buttons button { font-size: 13px; padding: 4px 7px; }
+.card-buttons button[aria-pressed=true] { color: #ffdf93; border-color: #c1a166; }
+.manager .empty { padding: 24px 0; }
+.confirm { flex-wrap: wrap; margin-bottom: 14px; }
+.manager [role=alert] { color: #ffb6a2; }
+.viewer { position: fixed; inset: 0; margin: 0; padding: 0; overflow: hidden; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: transparent; border: 0; }
+.viewer:focus-visible { outline: none; }
+.viewer::backdrop { background: transparent; backdrop-filter: none; }
+.viewer-close { position: absolute; top: 20px; right: 24px; z-index: 2; }
+.viewer-stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.viewer-photo { --photo-max-width: min(72vw, 1240px); --photo-max-height: 60dvh; grid-area: 1/1; width: auto; height: auto; max-width: var(--photo-max-width); max-height: var(--photo-max-height); object-fit: contain; box-sizing: content-box; border: 3px solid #e8d7ad; border-radius: 3px; box-shadow: 0 14px 72px #000a; }
+.viewer-photo { border-image: url('/scene/holiday-frame.svg') 30 / 17px / 14px round; }
+.outgoing { animation: out .32s ease both; }
+@keyframes out { to { opacity: 0; transform: scale(.965); } }
+@media(max-width:650px) { .creator-credit { left: 12px; top: 11px; } .camera-controls { left: 12px; top: 39px; } .experience h1 { top: 13%; } .controls { padding: 16px; } .album-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(prefers-reduced-motion:reduce) { *,*::backdrop { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+.camera-preview { position:fixed; z-index:8; top:12px; right:12px; width:min(26vw,260px); pointer-events:none; transform:scaleX(-1); }
+.camera-preview video { width:100%; display:block; opacity:.7; }
+.camera-preview canvas { position:absolute; inset:0; width:100%; height:100%; }
+.perf-panel { position:absolute; top:calc(100% + 8px); left:0; display:grid; gap:3px; min-width:235px; padding:12px 15px; border:1px solid #bba26855; border-radius:12px; background:#05100eeb; font:13px/1.5 "Segoe UI",sans-serif; font-variant-numeric:tabular-nums; }
+.perf-panel strong { color:#ffe4a2; }
