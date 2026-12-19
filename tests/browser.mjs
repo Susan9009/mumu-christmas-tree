@@ -81,7 +81,7 @@ try {
   })
   assert.deepEqual(backdrop,['rgba(0, 0, 0, 0)','none'])
   assert.match(await viewer.getByRole('img',{name:'横幅.png'}).evaluate(el=>getComputedStyle(el).borderImageSource), /holiday-frame\.svg/)
-  const frameAsset = await page.request.get(new URL('/scene/holiday-frame.svg',url).href)
+  const frameAsset = await page.request.get(new URL('scene/holiday-frame.svg',page.url()).href)
   assert.ok(frameAsset.ok() && frameAsset.headers()['content-type']?.includes('image/svg+xml'))
   if (process.env.TREE_SHOTS) await page.screenshot({path:process.env.TREE_SHOTS+'/holiday-photo.png'})
   await page.keyboard.press('ArrowRight'); await checkPhoto('竖幅.png',300/700)
